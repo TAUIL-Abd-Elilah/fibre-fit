@@ -1,0 +1,18 @@
+1451 (10000 steps), LEN on S, 3 seeds:
+  T0   0.1037, 0.1031, 0.1024   mean 0.1031
+  T1   0.1250, 0.1190, 0.1234   mean 0.1225   gain +0.0194   traces 2.9 m   gain per m +0.0066
+  T1b  0.1326, 0.1382, 0.1356   mean 0.1355   gain +0.0324   traces 5.2 m   gain per m +0.0063
+  T1c  0.1718, 0.1768, 0.1608   mean 0.1698   gain +0.0667   traces 10.1 m   gain per m +0.0066
+  T1c better than T0: YES (all 3 seeds above all 3)
+  T1c better than T1b: YES (all 3 seeds above all 3)
+  T1b better than T1c: NO
+  T1b better than T1 (exploratory, not registered): YES (all 3 seeds above all 3)
+0139 (20000 steps), LEN on S, 3 seeds:
+  T0   0.0984, 0.0952, 0.0957   mean 0.0964
+  T1   0.0590, 0.0558, 0.0556   mean 0.0568   gain -0.0396   traces 3.2 m   gain per m -0.0123
+  T1b  0.0774, 0.0806, 0.0770   mean 0.0783   gain -0.0181   traces 6.3 m   gain per m -0.0029
+  T1c  0.1308, 0.1271, 0.1303   mean 0.1294   gain +0.0330   traces 12.4 m   gain per m +0.0027
+  T1c better than T0: YES (all 3 seeds above all 3)
+  T1c better than T1b: YES (all 3 seeds above all 3)
+  T1b better than T1c: NO
+  T1b better than T1 (registered): YES (all 3 seeds above all 3)

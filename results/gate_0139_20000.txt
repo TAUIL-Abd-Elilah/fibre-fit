@@ -1,0 +1,1 @@
+0139 reference-fit gate (20000 steps): PASS | REFERENCE LEN 0.136, 0.141, 0.137 | T0 LEN 0.098, 0.095, 0.096 | scoring fibres 101

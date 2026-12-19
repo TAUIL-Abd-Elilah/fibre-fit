@@ -1,0 +1,9 @@
+1451 fit arms, 10000 steps, LEN on the scoring fibres S (3 seeds each):
+  T0   0.104, 0.103, 0.102
+  T1   0.125, 0.119, 0.123
+  T1b  0.133, 0.138, 0.136
+  T2   0.128, 0.127, 0.125
+  T1 better than T0: YES (all 3 seeds above all 3)
+  T1b better than T0: YES (all 3 seeds above all 3)
+  T2 better than T0: YES (all 3 seeds above all 3)
+  T2 better than T1: YES (all 3 seeds above all 3)

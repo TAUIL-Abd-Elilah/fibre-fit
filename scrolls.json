@@ -1,0 +1,53 @@
+{
+  "_comment": "Per-scroll settings used for the results in README.md. Coordinates are level-0 voxels (2.399 um) unless named otherwise; the fit window z_begin/z_end is in level-2 voxels (9.6 um). Add a scroll by copying an entry. Paths without a scheme are keys in the public bucket https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/.",
+  "0139": {
+    "name": "PHerc0139",
+    "volume_uuid": "20260102150214",
+    "base_shape_zyx": [
+      76953,
+      26511,
+      26511
+    ],
+    "ct_zarr": "s3://vesuvius-challenge-open-data/PHerc0139/volumes/20260102150214-2.399um-0.2m-78keV-masked.zarr",
+    "fibre_predictions": "PHerc0139/representations/predictions/fibers/20260102150214-fibers-20260801084232-L1/PHerc0139-20260102150214-las-sd1-92481a4c",
+    "seed_window_l2": [
+      8000,
+      11000,
+      2900
+    ],
+    "fit": {
+      "z_begin": 8000,
+      "z_end": 11000,
+      "model_flow_bounds_radius": 3300,
+      "windings": 122,
+      "steps": 20000
+    },
+    "umbilicus": "PHerc0139/representations/umbilicus/20260102150214-umbilicus-20260826112529.json",
+    "lasagna": "PHerc0139/representations/predictions/lasagna/20260102150214-lasagna-20260419180421-L2/PHerc0139-20260102150214-lasagna-20260724"
+  },
+  "1451": {
+    "name": "PHerc1451",
+    "volume_uuid": "20260319101107",
+    "base_shape_zyx": [
+      59944,
+      20811,
+      20811
+    ],
+    "ct_zarr": "s3://vesuvius-challenge-open-data/PHerc1451/volumes/20260319101107-2.399um-0.2m-78keV-masked.zarr",
+    "fibre_predictions": "PHerc1451/representations/predictions/fibers/20260319101107-fibers-20260801084232-L1/PHerc1451-20260319101107-las-sd1-67063683",
+    "seed_window_l2": [
+      9000,
+      12000,
+      2000
+    ],
+    "fit": {
+      "z_begin": 9000,
+      "z_end": 12000,
+      "model_flow_bounds_radius": 2200,
+      "windings": 82,
+      "steps": 10000
+    },
+    "umbilicus": "PHerc1451/representations/umbilicus/20260319101107-umbilicus-20260903183046.json",
+    "lasagna": "PHerc1451/representations/predictions/lasagna/20260319101107-lasagna-20260419180421-L2/PHerc1451-20260319101107-lasagna-20260724"
+  }
+}

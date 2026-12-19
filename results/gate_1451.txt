@@ -1,0 +1,1 @@
+1451 reference-fit gate: PASS | REFERENCE LEN 0.150, 0.153, 0.151 | T0 LEN 0.104, 0.103, 0.102 | scoring fibres 85
