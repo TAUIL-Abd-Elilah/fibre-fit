@@ -46,8 +46,13 @@ Registered results (each "all 3 seeds above all 3"):
 - On 1451, T1, T1b and T2 beat no traces. T1b against T1 on 1451 and T1c against REF are exploratory.
 - Our own follower (T2) does not beat the team's (T1) on either scroll, so we do not claim it.
 
-Why short, high-confidence traces hurt on 0139 is not known yet. On 1451 every setting gave about the same gain per
+Why short, high-confidence traces hurt on 0139 is not known. On 1451 every setting gave about the same gain per
 metre of trace (+.0065/m); on 0139 the gain per metre went from -.012 (.5) to -.003 (.3) to +.003 (.1).
+A follow-up check (`results/diag_traces.txt`) scored each trace set as if it were hand fibres on the no-traces and
+hand-trace fits. No set looks off-sheet: every set agrees with those fits at least as well as the held-out hand fibres
+do. For pieces of the same length (20 mm or more), the three settings agree alike, so the .5 traces are not worse piece by piece.
+0139 traces agree less with the hand-trace fit than 1451 traces at every setting. One untested idea: many short traces
+(210 of 265 at .5 are under 20 mm) tie only local pieces, while long traces link distant parts of a sheet.
 
 ### Practical finding: run the follower at confidence .1, not .5
 
