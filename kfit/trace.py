@@ -22,7 +22,7 @@ HEADING = ('scrollprize/fiber_single_small', '451182558cb3270cfc2ddf967acbd4f36b
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('scroll'); a.add_argument('pairs'); a.add_argument('outdir')
-    a.add_argument('--conf', type=float, action='append', required=True, help='follower confidence; .5 is its default, .3 traced further in our tests')
+    a.add_argument('--conf', type=float, action='append', required=True, help='follower confidence; .5 is its default, .1 gave the largest fit gain in our tests')
     a.add_argument('--max-len', type=float, default=1300., help='longest run per way in grid voxels (1300 = 25 mm)')
     a.add_argument('--gpu-frac', type=float, default=.4, help='cap on the share of GPU memory')
     a.add_argument('--ct-cache', default='cache/ct', help='disk cache for CT chunks')

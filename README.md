@@ -13,6 +13,8 @@ Fitting with the hand-traced fibres themselves gives .151 (1451) and .138 (0139)
 hand traces on all seeds; that comparison was not registered, so it is exploratory. The absolute level is still low: in
 the crushed core every fit fails, even the one fitted to hand traces (see the images).
 
+![Summary: LEN per seed for every arm on both scrolls](images/summary.png)
+
 ## What is measured
 
 - **LEN** = share of the length of held-out hand-traced fibres that the fit keeps within 0.25 winding of the
@@ -86,6 +88,23 @@ the .3 arm, before the .1 arm existed.
 ![PHerc0139, region where traces help](images/0139_help.png)
 
 ![PHerc0139, region where traces hurt](images/0139_hurt.png)
+
+## Use it in your own fit
+
+You do not need the whole pipeline to use the finding.
+
+- **You already trace fibres with villa's follower:** change one number, confidence **0.1** instead of the default 0.5:
+  `I.TraceParams.from_policy(I.checkpoint_policy(ckpt, model.cfg, confidence=0.1, n_commit=None, gate=None), ...)`
+  (`vesuvius.neural_tracing.tracers.fibers.tracing.inference`, see `kfit/trace.py`). We tested 25 mm per direction
+  (1300 grid voxels).
+- **You have traces as point lists:** put them in a VC3D object store:
+  `python -m kfit.store SCROLL traces.jsonl traces.vcobj --pairs --ingest PATH/vc_object_ingest`
+  where each line of `traces.jsonl` is one run, `{"i": k, "base": [[x, y, z], ...]}` in level-0 voxels; with `--pairs`,
+  runs 2k and 2k+1 are the two directions from one start point and are joined into one fibre.
+- **Fit with them:** give the store to villa's fitter (`fit_spiral.py --object-store traces.vcobj`, fibres on), or use
+  `python -m kfit.fit SCROLL traces.vcobj inputs.json OUTDIR --villa PATH/villa --seed 1` for the exact settings used here.
+- **Check on your scroll first.** The default .5 made PHerc0139 worse. If you have hand-traced fibres, score a fit with
+  and without traces (`pipeline.py ... --compare --hand-store ...`) before trusting the gain.
 
 ## Run it
 
