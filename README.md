@@ -77,6 +77,26 @@ On practice start points (on hand-traced fibres, not the scoring fibres), measur
 At .1 the follower goes far more often to 10 mm, at the cost of more wrong-sheet runs. In the fits, the extra length was
 worth the extra errors on both scrolls. `pipeline.py` uses .1 by default.
 
+### Correction (22 Dec 2026): our sheet spacing was too wide; the gain holds on PHerc1451 with the spacing fixed
+
+Every fit in the tables above starts from 18.5 level-2 voxels per winding, with 82 (1451) and 122 (0139) windings. An earlier
+version of this page called that spacing "measured on hand-traced fibres". That measurement was poor. Links between hand
+fibres on neighbouring sheets give about 12.9 voxels on 1451 (95 % interval 12.0-15.4) and 12.3 on 0139 (11.4-23.8, only 10
+links), and the team's winding surface model v3 gives 12.8 on 1451. So those fits had too few windings. All arms shared the
+setting, so the comparisons between arms are like for like.
+
+We repeated the main comparison on PHerc1451 with the corrected spacing (12.8 voxels, 119 windings). The rule was registered
+before the fits:
+
+| PHerc1451, 10,000 steps, corrected spacing | seed 1 | seed 2 | seed 3 | mean |
+|---|---|---|---|---|
+| T0p  no traces                             | .078 | .079 | .078 | .078 |
+| T1cp automatic traces, confidence .1       | .125 | .122 | .124 | **.123** |
+
+The traces still help on every seed (+57 %). Do not compare these levels with the tables above: LEN allows 0.25 of a winding,
+which is 4.6 voxels at the old spacing and 3.2 at the new one, so the new fits are scored more strictly. PHerc0139 has not
+been repeated yet; that test is registered. The other arms were not repeated.
+
 ## Images
 
 One CT slice of each scroll with the fitted sheets of every arm (seed 1). Green points are held-out hand-fibre samples the
@@ -143,7 +163,8 @@ also runs on its own (`python -m kfit.seeds|trace|store|fit|data --help`). Add a
 
 **Fit settings.** These are the team's PHerc0332 benchmark settings in the same 9.6 um frame. They change only where these
 scrolls lack inputs: there are no verified patches, tracks, outer shell or winding rays, so the sheet-density spacing loss
-gets its default weight back. The pitch is 18.5 level-2 voxels per winding, measured on hand-traced fibres. Patch losses
+gets its default weight back. The pitch is set to 18.5 level-2 voxels per winding in every arm, which we now know is too
+wide (see the correction below). Patch losses
 start at min(2000, steps/5). Without an outer shell the fitter cannot use the winding model, so no arm uses it.
 
 **Checks.** The code here is a cleaned copy of the scripts that produced the results. Before release it reproduced the
@@ -154,6 +175,7 @@ seed-1 LEN scores of 1451 T0 / T1b / REF from the original checkpoints.
 
 - Absolute levels are low. Even fitted to hand traces, the fit keeps only about 15 % of held-out fibre length on one winding.
   In PHerc1451's crushed core the fitted sheets run 2-3x wider apart than the papyrus.
+- The published fits use a sheet spacing that is too wide. Only T1c against T0 on PHerc1451 has been repeated with the corrected one.
 - Two scrolls and one window each. The fits use no outer shell, no winding model and no patches.
 - Our own fibre follower (fibre predictions only, with a stop rule) lost to the team's on practice starts and did not beat
   it in the fits, so it is a negative result. It is not part of the pipeline.
