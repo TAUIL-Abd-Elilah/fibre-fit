@@ -9,6 +9,9 @@ Main result, on two scrolls with rules written down before the fits: the team's 
 length the fit keeps on one winding goes from .103 to .170 on PHerc1451 and from .096 to .129 on PHerc0139. At the default
 confidence .5 the traces help on 1451 (+.019) but **hurt** on 0139 (-.040). So the setting matters more than the traces themselves.
 
+**Already have hand traces? Add the automatic ones too.** Hand and automatic .1 traces together beat hand traces alone on both
+scrolls, on every seed: .151 to .193 on PHerc1451 and .138 to .151 on PHerc0139 (registered before the fits).
+
 Fitting with the hand-traced fibres themselves gives .151 (1451) and .138 (0139). On 1451 the .1 traces scored above the
 hand traces on all seeds; that comparison was not registered, so it is exploratory. The absolute level is still low: in
 the crushed core every fit fails, even the one fitted to hand traces (see the images).
@@ -32,6 +35,8 @@ the crushed core every fit fails, even the one fitted to hand traces (see the im
 | T1c automatic traces, confidence .1                   | .172 | .177 | .161 | **+.067** | 10.1 m |
 | T2  automatic traces, our own follower                | .128 | .127 | .125 | +.024 | — |
 | REF hand-traced fibres (not held out) as constraints  | .150 | .153 | .151 | +.048 | — |
+| RT1c hand traces + automatic .1 traces                | .196 | .193 | .191 | **+.090** | — |
+| T1d automatic traces, confidence .1, up to 50 mm per direction | .160 | .161 | .158 | +.057 | — |
 
 | PHerc0139, 20,000 steps, LEN on 101 held-out fibres | seed 1 | seed 2 | seed 3 | gain over no traces | traces |
 |---|---|---|---|---|---|
@@ -41,9 +46,12 @@ the crushed core every fit fails, even the one fitted to hand traces (see the im
 | T1c automatic traces, confidence .1                   | .131 | .127 | .130 | **+.033** | 12.4 m |
 | T2  automatic traces, our own follower                | .061 | .062 | .055 | -.037 | 3.5 m |
 | REF hand-traced fibres (not held out) as constraints  | .136 | .141 | .137 | +.040 | — |
+| RT1c hand traces + automatic .1 traces                | .148 | .155 | .151 | **+.055** | — |
 
 Registered results (each "all 3 seeds above all 3"):
 - T1c beats no traces on both scrolls, and beats T1b on both scrolls ("longer traces raise the gain").
+- RT1c beats REF on both scrolls: automatic traces add to hand traces.
+- T1d (50 mm per direction instead of 25) is undecided against T1c on 1451, with a lower mean. It was not fitted on 0139.
 - On 0139, T1, T1b and T2 do **not** beat no traces; they score below it on every seed. T1b beats T1 (registered on 0139).
 - On 1451, T1, T1b and T2 beat no traces. T1b against T1 on 1451 and T1c against REF are exploratory.
 - Our own follower (T2) does not beat the team's (T1) on either scroll, so we do not claim it.
@@ -161,6 +169,9 @@ seed-1 LEN scores of 1451 T0 / T1b / REF from the original checkpoints.
   "fibers + lasagna only" (Nov 2026, Discord) but reported no measured gain.
 - villa #3050 (Dec 2026): the winding surface model v3 is trained with automatic horizontal fibre traces. That uses
   automatic traces in training. This repo uses them as fit constraints and measures the gain on held-out hand fibres.
+- LynnHenry/rekoj4715, [s4-spiral-fit-PHerc0125](https://huggingface.co/LynnHenry/s4-spiral-fit-PHerc0125) (Dec 2026): crossings from the
+  winding surface model v3 as fit input, with an outer shell made from the scan mask. They report more satisfied ATLAS patch area on
+  PHerc0125 (about 52-56 % to 66-68 %) and slightly worse fibre agreement. We have not yet tested fibre traces together with that input.
 - villa #1815 (FiberMapKollesis): kollesis tags on hand-traced fibres. Janko (2016): how the sheets of a papyrus roll are joined. These are the background of the larger kollesis question this work started from.
 
 ## Licence and disclosure

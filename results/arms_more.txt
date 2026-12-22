@@ -1,0 +1,20 @@
+1451 (10000 steps), LEN on S, 3 seeds:
+  T0   0.1037, 0.1031, 0.1024   mean 0.1031
+  T1c  0.1718, 0.1768, 0.1608   mean 0.1698
+  REF  0.1502, 0.1525, 0.1514   mean 0.1514
+  RT1c 0.1956, 0.1925, 0.1913   mean 0.1932
+  T1d  0.1605, 0.1614, 0.1576   mean 0.1598
+  RT1c vs REF: YES, automatic traces add to hand traces
+  T1d vs T1c: undecided
+  T1d vs T0: YES, beats no traces
+  RT1c vs T1c (exploratory): YES, higher
+0139 (20000 steps), LEN on S, 3 seeds:
+  T0   0.0984, 0.0952, 0.0957   mean 0.0964
+  T1c  0.1308, 0.1271, 0.1303   mean 0.1294
+  REF  0.1361, 0.1407, 0.1366   mean 0.1378
+  RT1c 0.1475, 0.1548, 0.1512   mean 0.1512
+  T1d  
+  RT1c vs REF: YES, automatic traces add to hand traces
+  T1d vs T1c: not all seeds scored
+  T1d vs T0: not all seeds scored
+  RT1c vs T1c (exploratory): YES, higher
