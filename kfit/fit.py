@@ -4,7 +4,7 @@ python -m kfit.fit SCROLL STORE.vcobj INPUTS.json OUTDIR --villa VILLA [--seed 1
 
 Settings = the team's PHerc0332 benchmark run in the same 9.6 um frame, changed only where the inputs differ: these scrolls have
 no verified patches, tracks, outer shell or winding rays, so the sheet-density (grad_mag) spacing loss gets its default weight back;
-pitch 18.5 level-2 voxels per winding (kept to reproduce the published fits; too wide, see README). --no-fibres runs the same fit with nothing read from the store.
+pitch 18.5 level-2 voxels per winding (close to the count at a fixed angle, see README). --no-fibres runs the same fit with nothing read from the store.
 Output: OUTDIR/out/<date>_<tag>/checkpoint_fitted.ckpt, log OUTDIR/logs/<tag>.log, config OUTDIR/logs/<tag>.config.json."""
 import argparse
 import json
