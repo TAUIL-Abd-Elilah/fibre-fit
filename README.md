@@ -130,14 +130,23 @@ You do not need the whole pipeline to use the finding.
 ## Run it
 
 ```
-python pipeline.py 1451 --villa D:/src/villa --work runs/1451 --conf 0.1 --compare \
+python pipeline.py 1451 --villa D:/src/villa --work runs/1451 --conf 0.1 --compare --spacing published \
     --hand-store PHerc1451_fibres.vcobj --held-out results/1451_S.json \
     --ingest D:/src/villa/build/bin/vc_object_ingest.exe
 ```
 
 The steps are: data (umbilicus + Lasagna normals and sheet density, public bucket), then seeds, trace, store, fit, and
 an optional score. Each step skips work already in `--work`, so a stopped run restarts with the same command. Each step
-also runs on its own (`python -m kfit.seeds|trace|store|fit|data --help`). Add a scroll by copying an entry in `scrolls.json`.
+also runs on its own (`python -m kfit.seeds|trace|store|fit|data|winding --help`). Add a scroll by copying an entry in `scrolls.json`.
+
+`--spacing published` reproduces the tables above (18.5 voxels per winding). Leave it out for a new fit: it then starts from the
+winding count at a fixed angle.
+
+**With the winding surface model (added 23 Dec).** Add `--winding-model winding_surface_model_v3.pt --villa-wsm PATH/villa` and every fit
+also gets the crossings of the team's winding surface model v3 along rays, an outer shell and a winding count measured on your scroll.
+The rays and the crossing rule are those of LynnHenry's S4 recipe (`third_party/s4_rays`, MIT), carried over to PHerc1451 and PHerc0139.
+`kfit/winding.py` gives exactly the shell, rays and crossings of our own runs on PHerc1451 (1,468,112 crossings, 75 windings at 18.8 voxels).
+None of the tables above use it.
 
 **Setup**
 - Python with CUDA torch >= 2.12 (tested with torch 2.13 + CUDA 12.6 on one RTX 3090, Windows 11), plus `numpy numcodecs

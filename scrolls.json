@@ -19,7 +19,10 @@
       "z_begin": 8000,
       "z_end": 11000,
       "model_flow_bounds_radius": 3300,
-      "windings": 122,
+      "spacing": {
+        "published": {"dr": 18.5, "windings": 122},
+        "counted": {"dr": 19.5, "windings": 111}
+      },
       "steps": 20000
     },
     "umbilicus": "PHerc0139/representations/umbilicus/20260102150214-umbilicus-20260826112529.json",
@@ -44,7 +47,10 @@
       "z_begin": 9000,
       "z_end": 12000,
       "model_flow_bounds_radius": 2200,
-      "windings": 82,
+      "spacing": {
+        "published": {"dr": 18.5, "windings": 82},
+        "counted": {"dr": 18.8, "windings": 75}
+      },
       "steps": 10000
     },
     "umbilicus": "PHerc1451/representations/umbilicus/20260319101107-umbilicus-20260903183046.json",
