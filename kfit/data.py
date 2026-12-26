@@ -47,6 +47,16 @@ def listing(prefix):
         tok = m[1]
 
 
+def manifest(P, O):
+    """the Lasagna manifest and, when it names one, its provenance record: villa refuses a dataset without it (PHercParis4, PHercMANB)"""
+    m = get(P + '.lasagna.json'); open(O + P.split('/')[-1] + '.lasagna.json', 'wb').write(m); r = json.loads(m).get('provenance')
+    if isinstance(r, str) and r.strip():
+        d = get(P.rsplit('/', 1)[0] + '/' + r)
+        if d is None:
+            raise SystemExit(f'{r}, the record named by {P}.lasagna.json, is not in the public bucket')
+        open(O + r, 'wb').write(d)
+
+
 def fetch(sc, outdir, margin_l2=200):
     cfg = scroll(sc)
     os.makedirs(outdir, exist_ok=True)
@@ -56,7 +66,7 @@ def fetch(sc, outdir, margin_l2=200):
     P = cfg['lasagna']; b = P.split('/')[-1]; O = os.path.join(outdir, 'lasagna') + '/'
     os.makedirs(O, exist_ok=True)
     z0, z1, M = cfg['fit']['z_begin'], cfg['fit']['z_end'], margin_l2 // 4
-    open(O + b + '.lasagna.json', 'wb').write(get(P + '.lasagna.json'))
+    manifest(P, O)
     K = []
     for ch in ('nx', 'ny', 'grad_mag'):
         r = f'{P}_{ch}.ome.zarr/'
