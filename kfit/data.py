@@ -81,8 +81,10 @@ def fetch(sc, outdir, margin_l2=200):
 
     with cf.ThreadPoolExecutor(48) as ex:
         n = sum(ex.map(one, K))
+    if not cfg.get('direction'):
+        raise SystemExit(f"scrolls.json does not say which way {cfg['name']} is wound: add direction. A fit in the wrong direction is a mirror image and loses windings.")
     inputs = dict(schema_version=1, volume_uuid=cfg['volume_uuid'],
-                  scroll=dict(name=cfg['name'], voxel_size_um=2.399, base_shape_zyx=cfg['base_shape_zyx'], z_direction_is_top_to_bottom=True, left_handed_coordinates=False),
+                  scroll=dict(name=cfg['name'], voxel_size_um=2.399, base_shape_zyx=cfg['base_shape_zyx'], left_handed_coordinates=False, **cfg['direction']),
                   umbilicus=dict(path=os.path.abspath(umb).replace(os.sep, '/'), coordinate_scale=1),
                   lasagna=dict(manifest=os.path.abspath(O + b + '.lasagna.json').replace(os.sep, '/')))
     json.dump(inputs, open(os.path.join(outdir, 'inputs.json'), 'w'), indent=1)

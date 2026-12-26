@@ -77,6 +77,12 @@ On practice start points (on hand-traced fibres, not the scoring fibres), measur
 At .1 the follower goes far more often to 10 mm, at the cost of more wrong-sheet runs. In the fits, the extra length was
 worth the extra errors on both scrolls. `pipeline.py` uses .1 by default.
 
+### Corrected (26 Dec 2026): `kfit.data` gave PHerc1451 the wrong direction
+
+Until 26 December `kfit.data` wrote `z_direction_is_top_to_bottom: true` for every scroll. That is right for PHerc0139 and wrong for PHerc1451, whose windings run the other way.
+**A fit of PHerc1451 with inputs from this repository is a mirror image and loses windings: if you made one, please download again and refit.** `scrolls.json` now says the direction
+of each scroll, and a scroll without it is refused. The results on this page are not affected: those fits were made with `spiral_outward_sense: CW`.
+
 ### Withdrawn (23 Dec 2026): our spacing "correction" of 22 Dec was itself wrong
 
 On 22 Dec this page said that the fits above had too few windings. That was our mistake, and the tables above stand as they are.
